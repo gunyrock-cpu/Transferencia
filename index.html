@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos de Transferencia - Ana Gonzalez</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .data-item {
+            font-size: 24px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #e8f4fd;
+            border-radius: 8px;
+            border-left: 5px solid #2196F3;
+        }
+        .copy-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-left: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .copy-btn:hover {
+            background: #45a049;
+        }
+        .copied {
+            background: #d4edda !important;
+            border-left-color: #28a745 !important;
+        }
+        .all-copy {
+            background: #FF9800;
+            font-size: 20px;
+            padding: 15px 30px;
+            margin: 20px 0;
+        }
+        .all-copy:hover {
+            background: #F57C00;
+        }
+        h1 {
+            color: #333;
+        }
+        .all-data {
+            background: #fff3e0;
+            border: 2px dashed #FF9800;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 18px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Copia Rápido Completo</h1>
+
+        <div class="all-data" id="alltext">
+Nombre: Ana Gonzalez
+Cuenta Rut: 8036505-5
+Correo: any_gonzalezg@hotmail.com
+        </div>
+        <button class="copy-btn all-copy" onclick="copyAllToClipboard()">📋 Copiar TODOS los datos</button>
+
+        <hr style="margin: 40px 0;">
+
+        <h2>🔍 O copia individual: Copia estos datos para transferir</h2>
+        <p>Para tu app bancaria (uno por uno)</p>
+
+        <div class="data-item" id="nombre">
+            Nombre: Ana Gonzalez
+            <button class="copy-btn" onclick="copyToClipboard('Ana Gonzalez')">Copiar</button>
+        </div>
+
+        <div class="data-item" id="rut">
+            Cuenta Rut: 8036505-5
+            <button class="copy-btn" onclick="copyToClipboard('8036505-5')">Copiar</button>
+        </div>
+
+        <div class="data-item" id="correo">
+            Correo: any_gonzalezg@hotmail.com
+            <button class="copy-btn" onclick="copyToClipboard('any_gonzalezg@hotmail.com')">Copiar</button>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 14px; color: #666;">
+            💡 Abre en tu celular para mejor experiencia
+        </p>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                event.target.parentElement.classList.add('copied');
+                setTimeout(() => {
+                    event.target.parentElement.classList.remove('copied');
+                }, 2000);
+                alert('¡Copiado al portapapeles!');
+            }, function(err) {
+                alert('Error al copiar');
+            });
+        }
+
+        function copyAllToClipboard() {
+            const allText = document.getElementById('alltext').textContent;
+            navigator.clipboard.writeText(allText).then(function() {
+                document.querySelector('.all-data').classList.add('copied');
+                setTimeout(() => {
+                    document.querySelector('.all-data').classList.remove('copied');
+                }, 2000);
+                alert('¡Todos los datos copiados!');
+            }, function(err) {
+                alert('Error al copiar');
+            });
+        }
+    </script>
+</body>
+</html>
